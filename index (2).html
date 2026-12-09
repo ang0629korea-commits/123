@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADSMAP · 에드게이트 (ADGATE) | 네이버 검색광고 전문 퍼포먼스 에이전시</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            en: ['Montserrat', 'Pretendard', 'sans-serif'],
+          },
+          colors: {
+            naver: {
+              DEFAULT: '#03C75A',
+              dark: '#02A148',
+              light: '#ECFDF3',
+              border: '#C6F3D9'
+            },
+            mintbg: '#F5F8F6',
+            slatex: {
+              900: '#0F172A',
+              700: '#334155',
+              600: '#475569',
+              500: '#64748B',
+              100: '#F1F5F9',
+              50: '#F8FAFC'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFFFF;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .view-section {
+      display: none;
+    }
+    .view-section.active {
+      display: block;
+      animation: viewFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #03C75A;
+      cursor: pointer;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(3, 199, 90, 0.45);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #03C75A;
+      cursor: pointer;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(3, 199, 90, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-white text-slatex-900 selection:bg-naver-light selection:text-naver-dark">
+
+  <!-- 상단 고정 네비게이션 -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- 브랜드 로고 -->
+      <button type="button" onclick="switchView('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-naver flex items-center justify-center text-white font-en font-black text-xl shadow-md shadow-naver/25 group-hover:bg-naver-dark transition">
+          A
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-en font-extrabold text-xl tracking-tight text-slatex-900">ADSMAP</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-naver-light text-naver-dark border border-naver-border">애드게이트 · Since 2005</span>
+          </div>
+          <p class="text-[11px] font-medium text-slatex-500 hidden sm:block">2005년 설립 애드게이트(ADGATE)의 네이버 통합 마케팅 노하우</p>
+        </div>
+      </button>
+
+      <!-- 메인 메뉴 (5개 뷰 즉시 전환) -->
+      <nav class="hidden md:flex items-center gap-1.5" aria-label="주 메뉴">
+        <button type="button" data-nav="home" onclick="switchView('home')" class="nav-link px-4 py-2.5 rounded-xl text-sm font-bold transition bg-naver text-white shadow-sm shadow-naver/25">홈</button>
+        <button type="button" data-nav="media" onclick="switchView('media')" class="nav-link px-4 py-2.5 rounded-xl text-sm font-bold text-slatex-600 hover:text-slatex-900 hover:bg-slate-100 transition">회사·매체소개</button>
+        <button type="button" data-nav="cases" onclick="switchView('cases')" class="nav-link px-4 py-2.5 rounded-xl text-sm font-bold text-slatex-600 hover:text-slatex-900 hover:bg-slate-100 transition">주요활동·사례</button>
+        <button type="button" data-nav="simulator" onclick="switchView('simulator')" class="nav-link px-4 py-2.5 rounded-xl text-sm font-bold text-slatex-600 hover:text-slatex-900 hover:bg-slate-100 transition">효율 시뮬레이터</button>
+        <button type="button" data-nav="contact" onclick="switchView('contact')" class="nav-link px-4 py-2.5 rounded-xl text-sm font-bold text-slatex-600 hover:text-slatex-900 hover:bg-slate-100 transition">문의하기·오시는 길</button>
+      </nav>
+
+      <!-- 우측 CTA 및 모바일 메뉴 버튼 -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="switchView('contact')" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slatex-900 hover:bg-naver-dark text-white text-sm font-bold transition shadow-sm">
+          <span>무료 계정 진단</span>
+          <span aria-hidden="true">→</span>
+        </button>
+        <button type="button" onclick="toggleMobileMenu()" aria-label="모바일 메뉴 열기" class="md:hidden p-2.5 rounded-xl border border-slate-200 text-slatex-700 hover:bg-slate-50">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 모바일 드롭다운 내비게이션 -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-1.5">
+      <button type="button" data-nav="home" onclick="switchView('home')" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold bg-naver text-white">홈</button>
+      <button type="button" data-nav="media" onclick="switchView('media')" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-slatex-600 hover:bg-slate-100">회사·매체소개</button>
+      <button type="button" data-nav="cases" onclick="switchView('cases')" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-slatex-600 hover:bg-slate-100">주요활동·사례</button>
+      <button type="button" data-nav="simulator" onclick="switchView('simulator')" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-slatex-600 hover:bg-slate-100">효율 시뮬레이터</button>
+      <button type="button" data-nav="contact" onclick="switchView('contact')" class="nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-slatex-600 hover:bg-slate-100">문의하기·오시는 길</button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       VIEW 1: HOME (홈)
+  ========================================================== -->
+  <main id="view-home" class="view-section active">
+    <!-- Hero Section -->
+    <section class="bg-white border-b border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- 좌측: 브랜드 스토리 & 슬로건 & 지표 카드 -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-naver-light border border-naver-border text-naver-dark text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-naver animate-pulse"></span>
+              <span>ADSMAP × 애드게이트(ADGATE) · 2005년 설립 온라인 광고 전문기업</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-[44px] font-black text-slatex-900 leading-[1.2] tracking-tight">
+              새로운 가능성을 향해<br />
+              함께 나아갑니다,<br />
+              <span class="text-naver">네이버 통합 검색광고</span> 파트너
+            </h1>
+
+            <p class="text-base sm:text-lg text-slatex-600 leading-relaxed">
+              <strong>ADSMAP(애즈맵)</strong>은 2005년 설립된 온라인 광고 전문기업 <strong>애드게이트(ADGATE)</strong>의 축적된 퍼포먼스 노하우를 바탕으로, <strong>네이버 파워링크 · 쇼핑검색 · 브랜드검색 · 스마트플레이스</strong>부터 <strong>구글·인스타그램</strong> 확장까지 매출 중심의 광고 지도를 설계합니다.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="button" onclick="switchView('contact')" class="px-6 py-3.5 rounded-xl bg-naver hover:bg-naver-dark text-white font-bold text-base shadow-lg shadow-naver/25 transition">
+                무료 키워드·계정 정밀 진단
+              </button>
+              <button type="button" onclick="switchView('simulator')" class="px-6 py-3.5 rounded-xl bg-white hover:bg-mintbg text-slatex-900 border border-slate-300 font-bold text-base transition">
+                예상 ROAS 시뮬레이터 →
+              </button>
+            </div>
+
+            <!-- 핵심 실적 요약 카드 -->
+            <div class="grid grid-cols-3 gap-3 pt-4">
+              <div class="p-4 rounded-2xl bg-mintbg border border-slate-200/80">
+                <div class="text-xs font-semibold text-slatex-500">주력 계정 평균 ROAS</div>
+                <div class="font-en text-2xl sm:text-3xl font-black text-naver mt-1">542%</div>
+                <div class="text-[11px] font-bold text-naver-dark mt-1">▲ 도입 전 대비 +148%</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-mintbg border border-slate-200/80">
+                <div class="text-xs font-semibold text-slatex-500">업력 및 운영 노하우</div>
+                <div class="font-en text-2xl sm:text-3xl font-black text-slatex-900 mt-1">20년+</div>
+                <div class="text-[11px] font-medium text-slatex-600 mt-1">2005년 애드게이트 설립</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-mintbg border border-slate-200/80">
+                <div class="text-xs font-semibold text-slatex-500">광고주 재계약률</div>
+                <div class="font-en text-2xl sm:text-3xl font-black text-slatex-900 mt-1">94.6%</div>
+                <div class="text-[11px] font-medium text-slatex-600 mt-1">전담 AE 1:1 투명 리포트</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 우측: 4대 검색광고 비주얼 대시보드 프리뷰 -->
+          <div class="lg:col-span-6">
+            <div class="rounded-3xl bg-mintbg border border-slate-200 p-5 sm:p-6 shadow-xl shadow-slate-900/5">
+              <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-naver"></span>
+                  <span class="font-en font-bold text-sm text-slatex-900">ADSMAP × ADGATE MATRIX</span>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slatex-700">네이버 4대 핵심 상품 관제</span>
+              </div>
+
+              <!-- 2x2 비주얼 썸네일 프리뷰 그리드 -->
+              <div class="grid grid-cols-2 gap-3.5">
+                <div onclick="switchView('media')" class="cursor-pointer group rounded-2xl bg-white border border-slate-200 overflow-hidden hover:border-naver transition">
+                  <div class="aspect-video overflow-hidden bg-slate-100">
+                    <img src="watermarked_img_11575060340923312698.png" onerror="this.src='https://placehold.co/640x360/ECFDF3/02A148?text=01+PowerLink'" alt="네이버 파워링크 검색광고 화면" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                  </div>
+                  <div class="p-3 flex items-center justify-between">
+                    <div>
+                      <div class="text-xs font-extrabold text-slatex-900">01. 파워링크</div>
+                      <div class="text-[11px] text-slatex-500">고효율 구매 키워드</div>
+                    </div>
+                    <span class="font-en text-xs font-bold text-naver">CTR 6.8%</span>
+                  </div>
+                </div>
+
+                <div onclick="switchView('media')" class="cursor-pointer group rounded-2xl bg-white border border-slate-200 overflow-hidden hover:border-naver transition">
+                  <div class="aspect-video overflow-hidden bg-slate-100">
+                    <img src="watermarked_img_582955069138351067.png" onerror="this.src='https://placehold.co/640x360/ECFDF3/02A148?text=02+Shopping+Ads'" alt="네이버 쇼핑검색광고 화면" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                  </div>
+                  <div class="p-3 flex items-center justify-between">
+                    <div>
+                      <div class="text-xs font-extrabold text-slatex-900">02. 쇼핑검색광고</div>
+                      <div class="text-[11px] text-slatex-500">상품 카탈로그 매칭</div>
+                    </div>
+                    <span class="font-en text-xs font-bold text-naver">ROAS 640%</span>
+                  </div>
+                </div>
+
+                <div onclick="switchView('media')" class="cursor-pointer group rounded-2xl bg-white border border-slate-200 overflow-hidden hover:border-naver transition">
+                  <div class="aspect-video overflow-hidden bg-slate-100">
+                    <img src="watermarked_img_9328011093516365294.png" onerror="this.src='https://placehold.co/640x360/F8FAFC/0F172A?text=03+Brand+Search'" alt="네이버 브랜드검색 배너 화면" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                  </div>
+                  <div class="p-3 flex items-center justify-between">
+                    <div>
+                      <div class="text-xs font-extrabold text-slatex-900">03. 브랜드검색</div>
+                      <div class="text-[11px] text-slatex-500">최상단 와이드 독점</div>
+                    </div>
+                    <span class="font-en text-xs font-bold text-slatex-700">점유율 100%</span>
+                  </div>
+                </div>
+
+                <div onclick="switchView('media')" class="cursor-pointer group rounded-2xl bg-white border border-slate-200 overflow-hidden hover:border-naver transition">
+                  <div class="aspect-video overflow-hidden bg-slate-100">
+                    <img src="watermarked_img_13227797848805574250.png" onerror="this.src='https://placehold.co/640x360/ECFDF3/02A148?text=04+Smart+Place'" alt="네이버 스마트플레이스 광고 화면" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                  </div>
+                  <div class="p-3 flex items-center justify-between">
+                    <div>
+                      <div class="text-xs font-extrabold text-slatex-900">04. 스마트플레이스</div>
+                      <div class="text-[11px] text-slatex-500">지도 상단·예약 전환</div>
+                    </div>
+                    <span class="font-en text-xs font-bold text-naver">예약 +185%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 하단 실시간 최적화 상태 바 -->
+              <div class="mt-4 p-3.5 rounded-2xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-slatex-700">직통 문의: <span class="text-naver-dark font-en font-extrabold">ANG0629@NAVER.COM</span> · 품질지수 <span class="text-naver font-en font-extrabold">7/7</span> 관리</span>
+                <button type="button" onclick="switchView('cases')" class="font-bold text-naver-dark hover:underline">주요활동·사례 보기 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 주력 분야: 네이버 4대 핵심 검색광고 쇼케이스 -->
+    <section class="bg-mintbg py-20 border-b border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-naver-light border border-naver-border text-naver-dark font-en text-xs font-extrabold tracking-wide mb-3">
+            CORE SEARCH PRODUCTS
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slatex-900 tracking-tight">주력 분야: 네이버 4대 핵심 검색광고</h2>
+          <p class="text-slatex-600 text-sm sm:text-base mt-3">
+            실제 검색 결과 지면 구조를 기반으로 고객의 탐색 단계부터 최종 결제·방문까지 빈틈없이 연결합니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- 01 파워링크 -->
+          <article class="bg-white rounded-2xl border-2 border-naver/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-200 overflow-hidden flex flex-col">
+            <div class="relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden">
+              <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-naver text-white font-en text-[11px] font-extrabold shadow">
+                01 · POWERLINK
+              </span>
+              <img src="watermarked_img_11575060340923312698.png" onerror="this.src='https://placehold.co/640x360/ECFDF3/02A148?text=01+NAVER+PowerLink'" alt="네이버 파워링크 검색광고 노출 화면" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg font-extrabold text-slatex-900">네이버 파워링크</h3>
+                <p class="text-sm text-slatex-600 mt-2 leading-relaxed">
+                  구매 직전 단계의 고효율 세부 키워드를 발굴하고 시간대·요일별 정밀 입찰로 클릭당 비용(CPC)을 절감합니다.
+                </p>
+                <ul class="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-xs font-bold text-naver-dark">
+                  <li>✓ 확장소재(전화·위치·가격표) 100% 세팅</li>
+                  <li>✓ 비효율 키워드 실시간 제외 필터링</li>
+                </ul>
+              </div>
+              <button type="button" onclick="goToMediaTab('naver')" class="mt-5 w-full py-2.5 rounded-xl bg-mintbg hover:bg-naver hover:text-white text-slatex-900 border border-slate-200 hover:border-naver text-xs font-extrabold transition">
+                매체 상세 보기 →
+              </button>
+            </div>
+          </article>
+
+          <!-- 02 쇼핑검색광고 -->
+          <article class="bg-white rounded-2xl border-2 border-naver/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-200 overflow-hidden flex flex-col">
+            <div class="relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden">
+              <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-naver text-white font-en text-[11px] font-extrabold shadow">
+                02 · SHOPPING ADS
+              </span>
+              <img src="watermarked_img_582955069138351067.png" onerror="this.src='https://placehold.co/640x360/ECFDF3/02A148?text=02+NAVER+Shopping'" alt="네이버 쇼핑검색광고 상품 비교 화면" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg font-extrabold text-slatex-900">네이버 쇼핑검색광고</h3>
+                <p class="text-sm text-slatex-600 mt-2 leading-relaxed">
+                  스마트스토어 및 자사몰 상품의 가격비교 매칭, 썸네일·상품명 SEO 최적화로 쇼핑 탭 최상단 결제를 유도합니다.
+                </p>
+                <ul class="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-xs font-bold text-naver-dark">
+                  <li>✓ 상품 마진율별 차등 입찰 전략 적용</li>
+                  <li>✓ 카탈로그 매칭 및 리뷰 시너지 극대화</li>
+                </ul>
+              </div>
+              <button type="button" onclick="goToMediaTab('naver')" class="mt-5 w-full py-2.5 rounded-xl bg-mintbg hover:bg-naver hover:text-white text-slatex-900 border border-slate-200 hover:border-naver text-xs font-extrabold transition">
+                매체 상세 보기 →
+              </button>
+            </div>
+          </article>
+
+          <!-- 03 브랜드검색 -->
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-naver hover:shadow-xl hover:-translate-y-1 transition duration-200 overflow-hidden flex flex-col">
+            <div class="relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden">
+              <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-slatex-900 text-white font-en text-[11px] font-extrabold shadow">
+                03 · BRAND SEARCH
+              </span>
+              <img src="watermarked_img_9328011093516365294.png" onerror="this.src='https://placehold.co/640x360/F8FAFC/0F172A?text=03+NAVER+Brand+Search'" alt="네이버 브랜드검색 배너 화면" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg font-extrabold text-slatex-900">네이버 브랜드검색</h3>
+                <p class="text-sm text-slatex-600 mt-2 leading-relaxed">
+                  PC·모바일 통합검색 최상단 대형 비주얼 영역을 독점하여 경쟁사 이탈을 막고 공식 브랜드 신뢰도를 높입니다.
+                </p>
+                <ul class="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-xs font-bold text-slatex-700">
+                  <li>✓ 브랜드명·유사 키워드 상단 배너 독점</li>
+                  <li>✓ 프로모션·신제품 랜딩 직통 연결</li>
+                </ul>
+              </div>
+              <button type="button" onclick="goToMediaTab('naver')" class="mt-5 w-full py-2.5 rounded-xl bg-mintbg hover:bg-naver hover:text-white text-slatex-900 border border-slate-200 hover:border-naver text-xs font-extrabold transition">
+                매체 상세 보기 →
+              </button>
+            </div>
+          </article>
+
+          <!-- 04 스마트플레이스 광고 -->
+          <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-naver hover:shadow-xl hover:-translate-y-1 transition duration-200 overflow-hidden flex flex-col">
+            <div class="relative aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden">
+              <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-lg bg-naver-dark text-white font-en text-[11px] font-extrabold shadow">
+                04 · SMART PLACE
+              </span>
+              <img src="watermarked_img_13227797848805574250.png" onerror="this.src='https://placehold.co/640x360/ECFDF3/02A148?text=04+NAVER+Smart+Place'" alt="네이버 스마트플레이스 지도 및 예약 노출 화면" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-lg font-extrabold text-slatex-900">스마트플레이스 광고</h3>
+                <p class="text-sm text-slatex-600 mt-2 leading-relaxed">
+                  병원·뷰티·학원·맛집 등 지역 기반 오프라인 매장의 지도 상단 노출을 통해 실제 예약과 방문 전화를 창출합니다.
+                </p>
+                <ul class="mt-4 pt-3 border-t border-slate-100 space-y-1.5 text-xs font-bold text-slatex-700">
+                  <li>✓ 핵심 상권 반경 및 지역 키워드 타겟</li>
+                  <li>✓ 네이버 예약·전화문의 전환 데이터 추적</li>
+                </ul>
+              </div>
+              <button type="button" onclick="goToMediaTab('naver')" class="mt-5 w-full py-2.5 rounded-xl bg-mintbg hover:bg-naver hover:text-white text-slatex-900 border border-slate-200 hover:border-naver text-xs font-extrabold transition">
+                매체 상세 보기 →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADSMAP & 애드게이트 3단계 통합 마케팅 프로세스 -->
+    <section class="bg-white py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-slate-100 text-slatex-700 font-en text-xs font-extrabold tracking-wide mb-3">
+            INTEGRATED PERFORMANCE WORKFLOW
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slatex-900 tracking-tight">2005년 설립 애드게이트의 3단계 통합 운영 전략</h2>
+          <p class="text-slatex-600 text-sm sm:text-base mt-3">
+            네이버 검색광고로 구매 고객을 선점하고, 구글·유튜브 및 인스타그램·메타 리타겟팅으로 이탈 고객의 최종 전환을 완성합니다.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-7 rounded-2xl bg-mintbg border border-slate-200">
+            <div class="w-16 h-10 rounded-xl bg-naver text-white font-en font-black text-xs flex items-center justify-center mb-5 shadow-md shadow-naver/20">
+              STEP 01
+            </div>
+            <h3 class="text-xl font-extrabold text-slatex-900">네이버 핵심 검색 점유</h3>
+            <p class="text-sm text-slatex-600 mt-2.5 leading-relaxed">
+              파워링크, 파워컨텐츠, 쇼핑검색, 플레이스까지 전환 의도가 가장 명확한 네이버 검색 지면에서 세부 황금 키워드를 정밀 입찰합니다.
+            </p>
+          </div>
+
+          <div class="p-7 rounded-2xl bg-mintbg border border-slate-200">
+            <div class="w-16 h-10 rounded-xl bg-slatex-900 text-white font-en font-black text-xs flex items-center justify-center mb-5">
+              STEP 02
+            </div>
+            <h3 class="text-xl font-extrabold text-slatex-900">구글 · 인스타그램 리타겟팅 확장</h3>
+            <p class="text-sm text-slatex-600 mt-2.5 leading-relaxed">
+              네이버 검색으로 유입된 뒤 결제 없이 이탈한 잠재 고객을 구글 디스플레이·유튜브와 인스타그램 릴스로 재추적해 구매 전환율을 높입니다.
+            </p>
+          </div>
+
+          <div class="p-7 rounded-2xl bg-mintbg border border-slate-200">
+            <div class="w-16 h-10 rounded-xl bg-naver-dark text-white font-en font-black text-xs flex items-center justify-center mb-5">
+              STEP 03
+            </div>
+            <h3 class="text-xl font-extrabold text-slatex-900">실시간 ROAS 보정 & 전담 리포트</h3>
+            <p class="text-sm text-slatex-600 mt-2.5 leading-relaxed">
+              요일·시간대·디바이스별 전환 데이터에 맞춰 입찰가를 자동 최적화하고, 매주 키워드별 순수익(ROAS) 리포트를 투명하게 공유합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: MEDIA (회사·매체소개 - 탭별 동적 이미지 전환)
+  ========================================================== -->
+  <section id="view-media" class="view-section py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- 회사 소개 & 비전 헤더 -->
+      <div class="rounded-3xl bg-mintbg border border-slate-200 p-7 sm:p-10 mb-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-naver-light border border-naver-border text-naver-dark text-xs font-extrabold">
+              <span>ABOUT ADSMAP & ADGATE · Since 2005</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-slatex-900 leading-snug">
+              2005년 설립된 온라인 광고 전문기업 <span class="text-naver">애드게이트(ADGATE)</span>의 실전 퍼포먼스 노하우
+            </h2>
+            <p class="text-sm sm:text-base text-slatex-600 leading-relaxed">
+              <strong>ADSMAP(애즈맵)</strong>은 광고주의 업종과 예산 규모에 가장 적합한 매체 지도를 그려드리는 애드게이트의 통합 퍼포먼스 브랜드입니다. 네이버 통합 마케팅(파워링크·파워컨텐츠·플레이스·쇼핑)을 주축으로 구글·유튜브, 인스타그램·메타, 카카오까지 원스톱으로 운영합니다.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1 text-xs font-bold text-slatex-700">
+              <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">✓ 공식 광고 대행 및 전담 AE 1:1 배정</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">✓ 공식 상담 채널: ANG0629@NAVER.COM</span>
+            </div>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+              <img src="watermarked_img_1048409570775701621.png" onerror="this.src='https://placehold.co/800x480/ECFDF3/02A148?text=ADGATE+Performance+Office'" alt="애드게이트 검색광고 성과 분석 오피스" class="w-full h-56 object-cover" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 매체 소개 탭 컨트롤 -->
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-naver-light border border-naver-border text-naver-dark font-en text-xs font-extrabold mb-3">
+          MEDIA PORTFOLIO & VISUAL GUIDE
+        </span>
+        <h3 class="text-2xl sm:text-3xl font-black text-slatex-900 tracking-tight">매체별 맞춤형 광고 운영 가이드</h3>
+        <p class="text-slatex-600 text-sm sm:text-base mt-2">
+          아래 탭을 선택하시면 각 매체군에 최적화된 실제 노출 비주얼과 운영 전략을 확인하실 수 있습니다.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-2.5 mb-8" role="tablist">
+        <button type="button" data-media-tab="all" onclick="filterMedia('all')" class="media-tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-naver text-white shadow-sm transition">
+          전체 매체 보기
+        </button>
+        <button type="button" data-media-tab="naver" onclick="filterMedia('naver')" class="media-tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-slate-100 text-slatex-700 hover:bg-slate-200 transition">
+          [주력] 네이버 검색광고
+        </button>
+        <button type="button" data-media-tab="google" onclick="filterMedia('google')" class="media-tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-slate-100 text-slatex-700 hover:bg-slate-200 transition">
+          구글 · 유튜브
+        </button>
+        <button type="button" data-media-tab="insta" onclick="filterMedia('insta')" class="media-tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-slate-100 text-slatex-700 hover:bg-slate-200 transition">
+          인스타그램 · 메타
+        </button>
+      </div>
+
+      <!-- 탭 연동 동적 상단 비주얼 배너 -->
+      <div class="rounded-3xl border border-slate-200 bg-mintbg overflow-hidden shadow-sm mb-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-6 bg-slate-100">
+            <img id="media-banner-img" src="watermarked_img_2170894878630595854.png" onerror="this.src='https://placehold.co/800x480/ECFDF3/02A148?text=ADSMAP+Media+Preview'" alt="매체별 검색 및 퍼포먼스 광고 화면" class="w-full h-64 sm:h-80 object-cover transition-all duration-300" />
+          </div>
+          <div class="lg:col-span-6 p-7 sm:p-9 space-y-4">
+            <span id="media-banner-badge" class="inline-block px-3 py-1 rounded-full bg-naver-light border border-naver-border text-naver-dark text-xs font-extrabold">
+              ALL-IN-ONE MEDIA MIX · 통합 매체 전략
+            </span>
+            <h4 id="media-banner-title" class="text-xl sm:text-2xl font-black text-slatex-900 leading-snug">
+              네이버 검색 선점부터 구글·인스타그램 전환까지 빈틈없는 퍼널 설계
+            </h4>
+            <p id="media-banner-desc" class="text-sm sm:text-base text-slatex-600 leading-relaxed">
+              구매 의도가 가장 높은 네이버 파워링크·쇼핑검색·플레이스로 핵심 고객을 유입시키고, 이탈 유저는 구글·유튜브와 인스타그램 릴스 리타겟팅으로 재공략하여 매출을 극대화합니다.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-2.5">
+              <button type="button" onclick="switchView('simulator')" class="px-5 py-2.5 rounded-xl bg-naver hover:bg-naver-dark text-white text-xs font-extrabold transition">
+                예상 효율 시뮬레이터 계산 →
+              </button>
+              <button type="button" onclick="switchView('contact')" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-naver text-slatex-900 text-xs font-extrabold transition">
+                맞춤 매체 제안서 요청
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 매체 상세 카드 그리드 (각 카드에도 이미지 포함) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <!-- 카드 1: 네이버 파워링크 & 파워컨텐츠 -->
+        <div data-cat="naver" class="media-item rounded-3xl border-2 border-naver/70 bg-white overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+          <div class="aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden">
+            <img src="watermarked_img_11575060340923312698.png" onerror="this.src='https://placehold.co/640x360/ECFDF3/02A148?text=NAVER+PowerLink'" alt="네이버 파워링크 및 파워컨텐츠 화면" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-naver-light text-naver-dark">주력 01 · 네이버 통합 검색</span>
+                <span class="font-en text-xs font-bold text-slatex-500">파워링크 · 파워컨텐츠</span>
+              </div>
+              <h4 class="text-xl font-extrabold text-slatex-900 mt-3">네이버 파워링크 & 파워컨텐츠</h4>
+              <p class="text-sm text-slatex-600 mt-2 leading-relaxed">
+                검색 의도가 명확한 구매형 세부 키워드 입찰과 정보 탐색형 파워컨텐츠(블로그·포스트 공식 콘텐츠)를 결합해 신뢰도와 전환율을 동시에 높입니다.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-naver-dark">추천: 병의원, 법률/세무, 인테리어, B2B</span>
+              <button type="button" onclick="applyMediaToSimulator('powerlink')" class="px-3.5 py-2 rounded-lg bg-slatex-900 hover:bg-naver text-white text-xs font-bold transition">시뮬레이터 적용 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 카드 2: 네이버 쇼핑검색 & 스마트플레이스 -->
+        <div data-cat="naver" class="media-item rounded-3xl border-2 border-naver/70 bg-white overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col">
+          <div class="aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden">
+            <img src="watermarked_img_582955069138351067.png" onerror="this.src='https://placehold.co/640x360/ECFDF3/02A148?text=NAVER+Shopping+%26+Place'" alt="네이버 쇼핑검색 및 스마트플레이스 화면" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-naver-light text-naver-dark">주력 02 · 커머스 & 로컬</span>
+                <span class="font-en text-xs font-bold text-slatex-500">쇼핑검색 · 플레이스 · 브랜드검색</span>
+              </div>
+              <h4 class="text-xl font-extrabold text-slatex-900 mt-3">네이버 쇼핑검색 & 플레이스 광고</h4>
+              <p class="text-sm text-slatex-600 mt-2 leading-relaxed">
+                스마트스토어·자사몰 상품의 가격비교 매칭과 비효율 제외 키워드 필터링, 오프라인 매장의 지도 상단 플레이스 예약 광고를 정밀 운영합니다.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-naver-dark">추천: 스마트스토어, 자사몰, F&B, 클리닉</span>
+              <button type="button" onclick="applyMediaToSimulator('shopping')" class="px-3.5 py-2 rounded-lg bg-slatex-900 hover:bg-naver text-white text-xs font-bold transition">시뮬레이터 적용 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 카드 3: 구글 · 유튜브 -->
+        <div data-cat="google" class="media-item rounded-3xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:border-naver hover:shadow-lg transition flex flex-col">
+          <div class="aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden">
+            <img src="watermarked_img_11337952178400274975.png" onerror="this.src='https://placehold.co/640x360/EFF6FF/1D4ED8?text=Google+%26+YouTube+Ads'" alt="구글 검색 및 유튜브 캠페인 성과 화면" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-blue-50 text-blue-700">확장 03 · 구글 네트워크</span>
+                <span class="font-en text-xs font-bold text-slatex-500">Google Search · YouTube · PMax</span>
+              </div>
+              <h4 class="text-xl font-extrabold text-slatex-900 mt-3">구글 검색 · 유튜브 · 실적 최대화(PMax)</h4>
+              <p class="text-sm text-slatex-600 mt-2 leading-relaxed">
+                구글 검색광고와 유튜브 인스트림·쇼츠 영상 광고, 머신러닝 기반 PMax 캠페인을 결합해 신규 잠재고객 도달과 브랜드 인지도를 확장합니다.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-blue-700">추천: IT/SaaS, 글로벌 커머스, 고관여 서비스</span>
+              <button type="button" onclick="applyMediaToSimulator('brand')" class="px-3.5 py-2 rounded-lg bg-slatex-900 hover:bg-naver text-white text-xs font-bold transition">시뮬레이터 적용 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 카드 4: 인스타그램 · 메타 -->
+        <div data-cat="insta" class="media-item rounded-3xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:border-naver hover:shadow-lg transition flex flex-col">
+          <div class="aspect-video bg-slate-100 border-b border-slate-200 overflow-hidden">
+            <img src="watermarked_img_13307620388170323205.png" onerror="this.src='https://placehold.co/640x360/FDF2F8/BE185D?text=Instagram+%26+Meta+Reels'" alt="인스타그램 릴스 리타겟팅 광고 화면" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-pink-50 text-pink-700">전환 04 · 메타 퍼포먼스</span>
+                <span class="font-en text-xs font-bold text-slatex-500">Instagram Reels · Feed · 카카오</span>
+              </div>
+              <h4 class="text-xl font-extrabold text-slatex-900 mt-3">인스타그램 릴스 & 리타겟팅</h4>
+              <p class="text-sm text-slatex-600 mt-2 leading-relaxed">
+                네이버 검색 유입 후 이탈한 유저에게 맞춤형 릴스·카탈로그 소재를 노출하고, 픽셀 전환 추적을 통해 재방문 결제를 이끌어냅니다.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-pink-700">추천: 뷰티/코스메틱, 패션, 라이프스타일</span>
+              <button type="button" onclick="applyMediaToSimulator('place')" class="px-3.5 py-2 rounded-lg bg-slatex-900 hover:bg-naver text-white text-xs font-bold transition">시뮬레이터 적용 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 3: CASES (주요활동·사례)
+  ========================================================== -->
+  <section id="view-cases" class="view-section py-16 bg-mintbg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-naver-light border border-naver-border text-naver-dark font-en text-xs font-extrabold mb-3">
+          KEY ACTIVITIES & CASE STUDIES
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slatex-900 tracking-tight">주요활동 및 업종별 실제 성과 사례</h2>
+        <p class="text-slatex-600 text-sm sm:text-base mt-3">
+          카드를 클릭하시면 애드게이트가 실제 계정에 적용한 네이버 통합 마케팅 및 리타겟팅 집행 전략 리포트를 확인하실 수 있습니다.
+        </p>
+      </div>
+
+      <!-- 업종별 필터 탭 -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-10" role="tablist">
+        <button type="button" data-case-tab="all" onclick="filterCaseCards('all')" class="case-tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-naver text-white shadow-sm transition">
+          전체 사례
+        </button>
+        <button type="button" data-case-tab="commerce" onclick="filterCaseCards('commerce')" class="case-tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white border border-slate-200 text-slatex-700 hover:border-naver transition">
+          커머스/리빙
+        </button>
+        <button type="button" data-case-tab="medical" onclick="filterCaseCards('medical')" class="case-tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white border border-slate-200 text-slatex-700 hover:border-naver transition">
+          병의원/전문직
+        </button>
+        <button type="button" data-case-tab="local" onclick="filterCaseCards('local')" class="case-tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white border border-slate-200 text-slatex-700 hover:border-naver transition">
+          로컬/F&B
+        </button>
+        <button type="button" data-case-tab="b2b" onclick="filterCaseCards('b2b')" class="case-tab-btn px-5 py-2.5 rounded-full text-sm font-bold bg-white border border-slate-200 text-slatex-700 hover:border-naver transition">
+          B2B/교육
+        </button>
+      </div>
+
+      <!-- 성과 카드 그리드 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 사례 1 -->
+        <article data-case-cat="commerce" onclick="openCaseDetail(0)" class="case-card cursor-pointer rounded-3xl bg-white border border-slate-200 p-7 shadow-sm hover:border-naver hover:shadow-xl transition">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-naver-light text-naver-dark">커머스/리빙 · 쇼핑검색 + 파워링크</span>
+            <span class="font-en text-xs font-bold text-slatex-500">집행기간 3개월</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-slatex-900">프리미엄 주방·리빙 브랜드 'K사'</h3>
+          <p class="text-sm text-slatex-600 mt-1.5">비효율 광범위 키워드 1,420개 제외 및 마진율 기반 카탈로그 입찰 최적화</p>
+
+          <div class="grid grid-cols-2 gap-3 my-5 p-4 rounded-2xl bg-mintbg border border-slate-200/80">
+            <div>
+              <div class="text-[11px] font-bold text-slatex-500">BEFORE (도입 전)</div>
+              <div class="font-en text-lg font-bold text-slatex-600 mt-0.5">ROAS 215%</div>
+              <div class="text-xs text-slatex-500">평균 CPC 1,120원</div>
+            </div>
+            <div class="border-l border-slate-200 pl-3">
+              <div class="text-[11px] font-extrabold text-naver-dark">AFTER (애드게이트 운영)</div>
+              <div class="font-en text-2xl font-black text-naver mt-0.5">ROAS 668%</div>
+              <div class="text-xs font-bold text-slatex-800">평균 CPC 640원 (-42%)</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs font-extrabold text-naver-dark">
+            <span>핵심 전략 및 상세 인사이트 리포트 열기</span>
+            <span>자세히 보기 →</span>
+          </div>
+        </article>
+
+        <!-- 사례 2 -->
+        <article data-case-cat="medical" onclick="openCaseDetail(1)" class="case-card cursor-pointer rounded-3xl bg-white border border-slate-200 p-7 shadow-sm hover:border-naver hover:shadow-xl transition">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-naver-light text-naver-dark">병의원/전문직 · 파워링크 + 플레이스</span>
+            <span class="font-en text-xs font-bold text-slatex-500">집행기간 4개월</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-slatex-900">강남·서초 임플란트 치과 'S원'</h3>
+          <p class="text-sm text-slatex-600 mt-1.5">진료시간 연동 입찰 가중치 및 증상·시술별 세부 키워드 랜딩 분리</p>
+
+          <div class="grid grid-cols-2 gap-3 my-5 p-4 rounded-2xl bg-mintbg border border-slate-200/80">
+            <div>
+              <div class="text-[11px] font-bold text-slatex-500">BEFORE (도입 전)</div>
+              <div class="font-en text-lg font-bold text-slatex-600 mt-0.5">월 상담 42건</div>
+              <div class="text-xs text-slatex-500">상담당 단가(CPA) 11.4만 원</div>
+            </div>
+            <div class="border-l border-slate-200 pl-3">
+              <div class="text-[11px] font-extrabold text-naver-dark">AFTER (애드게이트 운영)</div>
+              <div class="font-en text-2xl font-black text-naver mt-0.5">월 상담 138건</div>
+              <div class="text-xs font-bold text-slatex-800">상담당 단가 5.8만 원 (-49%)</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs font-extrabold text-naver-dark">
+            <span>핵심 전략 및 상세 인사이트 리포트 열기</span>
+            <span>자세히 보기 →</span>
+          </div>
+        </article>
+
+        <!-- 사례 3 -->
+        <article data-case-cat="local" onclick="openCaseDetail(2)" class="case-card cursor-pointer rounded-3xl bg-white border border-slate-200 p-7 shadow-sm hover:border-naver hover:shadow-xl transition">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-naver-light text-naver-dark">로컬/F&B · 스마트플레이스 + 브랜드검색</span>
+            <span class="font-en text-xs font-bold text-slatex-500">집행기간 2개월</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-slatex-900">수도권 베이커리·다이닝 'M점'</h3>
+          <p class="text-sm text-slatex-600 mt-1.5">주말·피크타임 상권 반경 타겟팅 및 네이버 예약 알림/쿠폰 연동</p>
+
+          <div class="grid grid-cols-2 gap-3 my-5 p-4 rounded-2xl bg-mintbg border border-slate-200/80">
+            <div>
+              <div class="text-[11px] font-bold text-slatex-500">BEFORE (도입 전)</div>
+              <div class="font-en text-lg font-bold text-slatex-600 mt-0.5">월 예약 310팀</div>
+              <div class="text-xs text-slatex-500">플레이스 저장수 480건</div>
+            </div>
+            <div class="border-l border-slate-200 pl-3">
+              <div class="text-[11px] font-extrabold text-naver-dark">AFTER (애드게이트 운영)</div>
+              <div class="font-en text-2xl font-black text-naver mt-0.5">월 예약 940팀</div>
+              <div class="text-xs font-bold text-slatex-800">플레이스 저장수 2,650건</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs font-extrabold text-naver-dark">
+            <span>핵심 전략 및 상세 인사이트 리포트 열기</span>
+            <span>자세히 보기 →</span>
+          </div>
+        </article>
+
+        <!-- 사례 4 -->
+        <article data-case-cat="b2b" onclick="openCaseDetail(3)" class="case-card cursor-pointer rounded-3xl bg-white border border-slate-200 p-7 shadow-sm hover:border-naver hover:shadow-xl transition">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-naver-light text-naver-dark">B2B/교육 · 파워링크 + 파워컨텐츠</span>
+            <span class="font-en text-xs font-bold text-slatex-500">집행기간 5개월</span>
+          </div>
+          <h3 class="text-xl font-extrabold text-slatex-900">기업용 ERP·HR SaaS 솔루션 'D사'</h3>
+          <p class="text-sm text-slatex-600 mt-1.5">실무자·의사결정권자 직무별 검색 키워드 분리 및 데모 신청 퍼널 고도화</p>
+
+          <div class="grid grid-cols-2 gap-3 my-5 p-4 rounded-2xl bg-mintbg border border-slate-200/80">
+            <div>
+              <div class="text-[11px] font-bold text-slatex-500">BEFORE (도입 전)</div>
+              <div class="font-en text-lg font-bold text-slatex-600 mt-0.5">유효 데모 29건</div>
+              <div class="text-xs text-slatex-500">도입 계약 전환율 11%</div>
+            </div>
+            <div class="border-l border-slate-200 pl-3">
+              <div class="text-[11px] font-extrabold text-naver-dark">AFTER (애드게이트 운영)</div>
+              <div class="font-en text-2xl font-black text-naver mt-0.5">유효 데모 116건</div>
+              <div class="text-xs font-bold text-slatex-800">도입 계약 전환율 31%</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs font-extrabold text-naver-dark">
+            <span>핵심 전략 및 상세 인사이트 리포트 열기</span>
+            <span>자세히 보기 →</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 4: SIMULATOR (효율 시뮬레이터)
+  ========================================================== -->
+  <section id="view-simulator" class="view-section py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-naver-light border border-naver-border text-naver-dark font-en text-xs font-extrabold mb-3">
+          INTERACTIVE ROAS SIMULATOR
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slatex-900 tracking-tight">월 예산별 예상 ROAS & 전환 시뮬레이터</h2>
+        <p class="text-slatex-600 text-sm sm:text-base mt-3">
+          월 광고 예산과 주력 광고 상품, 업종을 선택하시면 애드게이트 벤치마크 데이터 기반 예상 성과를 즉시 계산합니다.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- 좌측 컨트롤 패널 -->
+        <div class="lg:col-span-6 rounded-3xl bg-mintbg border border-slate-200 p-7 sm:p-8 flex flex-col justify-between space-y-6">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <label for="sim-budget" class="text-sm font-extrabold text-slatex-900">월 광고 예산 설정</label>
+              <span id="sim-budget-display" class="font-en text-2xl font-black text-naver">500만 원</span>
+            </div>
+            <input id="sim-budget" type="range" min="100" max="5000" step="100" value="500" oninput="calculateSimulator()" class="w-full my-3" />
+            <div class="flex justify-between text-xs font-semibold text-slatex-500">
+              <span>100만 원</span>
+              <span>1,500만 원</span>
+              <span>3,000만 원</span>
+              <span>5,000만 원</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="sim-product" class="block text-sm font-extrabold text-slatex-900 mb-2">주력 광고 매체 구성</label>
+            <select id="sim-product" onchange="calculateSimulator()" class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-sm font-bold text-slatex-900 focus:outline-none focus:border-naver">
+              <option value="powerlink">01. 네이버 파워링크 · 파워컨텐츠 집중형</option>
+              <option value="shopping">02. 네이버 쇼핑검색광고 (스마트스토어/자사몰)</option>
+              <option value="brand">03. 네이버 검색 + 구글·유튜브 확장 믹스</option>
+              <option value="place">04. 스마트플레이스 + 인스타그램 리타겟팅 믹스</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="sim-industry" class="block text-sm font-extrabold text-slatex-900 mb-2">업종 카테고리</label>
+            <select id="sim-industry" onchange="calculateSimulator()" class="w-full px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-sm font-bold text-slatex-900 focus:outline-none focus:border-naver">
+              <option value="commerce">쇼핑몰 · 리빙 · 패션 · 뷰티 커머스</option>
+              <option value="medical">병의원 · 법률 · 세무 · 전문직</option>
+              <option value="local">오프라인 매장 · 학원 · 피트니스 · F&B</option>
+              <option value="b2b">B2B 기업 솔루션 · IT · 교육 서비스</option>
+            </select>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 text-xs text-slatex-600 leading-relaxed">
+            * 본 시뮬레이션 수치는 2005년 설립 애드게이트(ADGATE)가 최근 12개월간 운영한 업종별 평균 CPC 및 전환율 데이터를 바탕으로 산출된 예측치입니다.
+          </div>
+        </div>
+
+        <!-- 우측 실시간 결과 및 막대 그래프 시각화 -->
+        <div class="lg:col-span-6 rounded-3xl bg-white border-2 border-naver/80 p-7 sm:p-8 shadow-xl shadow-naver/5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-4 mb-6 border-b border-slate-200">
+              <span class="text-sm font-extrabold text-slatex-900">실시간 예상 성과 리포트</span>
+              <span id="sim-roas-badge" class="font-en text-xs font-extrabold px-3 py-1 rounded-full bg-naver-light text-naver-dark">예상 ROAS 540%</span>
+            </div>
+
+            <!-- 3대 핵심 수치 -->
+            <div class="grid grid-cols-3 gap-3 mb-7">
+              <div class="p-4 rounded-2xl bg-mintbg border border-slate-200/80">
+                <div class="text-xs font-semibold text-slatex-500">예상 유효 클릭</div>
+                <div id="sim-clicks" class="font-en text-xl sm:text-2xl font-black text-slatex-900 mt-1">6,667회</div>
+                <div id="sim-cpc-note" class="text-[11px] text-slatex-500 mt-1">예상 CPC 750원</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-mintbg border border-slate-200/80">
+                <div class="text-xs font-semibold text-slatex-500">예상 전환수</div>
+                <div id="sim-conv" class="font-en text-xl sm:text-2xl font-black text-slatex-900 mt-1">313건</div>
+                <div class="text-[11px] text-naver-dark font-bold mt-1">결제 · 상담 문의</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-naver-light/60 border border-naver-border">
+                <div class="text-xs font-bold text-naver-dark">개선 후 예상 매출</div>
+                <div id="sim-revenue" class="font-en text-xl sm:text-2xl font-black text-naver mt-1">2,700만</div>
+                <div class="text-[11px] text-naver-dark font-bold mt-1">ROAS 기반 산출</div>
+              </div>
+            </div>
+
+            <!-- 막대 그래프 비교 시각화 -->
+            <div class="p-5 rounded-2xl bg-mintbg border border-slate-200/80 space-y-4">
+              <div class="flex items-center justify-between text-xs font-extrabold text-slatex-700">
+                <span>동일 예산 대비 매출 효율 비교 그래프</span>
+                <span class="text-naver-dark">애드게이트 도입 시 +68%↑</span>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slatex-600 mb-1.5">
+                  <span>일반 직접 운영 (평균 ROAS 320%)</span>
+                  <span id="bar-before-val" class="font-en font-bold">1,600만 원</span>
+                </div>
+                <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div id="bar-before" class="h-full bg-slate-400 rounded-full transition-all duration-300" style="width: 58%;"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-extrabold text-naver-dark mb-1.5">
+                  <span>애드게이트 정밀 입찰 운영 (<span id="bar-after-roas">ROAS 540%</span>)</span>
+                  <span id="bar-after-val" class="font-en font-black text-naver">2,700만 원</span>
+                </div>
+                <div class="w-full h-4 bg-naver-light rounded-full overflow-hidden border border-naver-border">
+                  <div id="bar-after" class="h-full bg-naver rounded-full transition-all duration-300" style="width: 96%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" onclick="transferSimulatorToContact()" class="mt-7 w-full py-4 rounded-xl bg-naver hover:bg-naver-dark text-white font-extrabold text-base shadow-lg shadow-naver/25 transition">
+            이 조건으로 무료 진단 신청 →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       VIEW 5: CONTACT (문의하기·오시는 길)
+  ========================================================== -->
+  <section id="view-contact" class="view-section py-16 bg-mintbg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-naver-light border border-naver-border text-naver-dark font-en text-xs font-extrabold mb-3">
+          CONTACT & HEADQUARTERS
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slatex-900 tracking-tight">무료 광고 계정 진단 & 오시는 길</h2>
+        <p class="text-slatex-600 text-sm sm:text-base mt-3">
+          운영 중인 사이트나 스마트스토어 정보를 남겨주시면 전담 AE가 핵심 키워드와 예상 단가 리포트를 무료로 제공해 드립니다.
+        </p>
+      </div>
+
+      <!-- 제출 완료 피드백 배너 -->
+      <div id="contact-success-banner" class="hidden mb-8 p-5 rounded-2xl bg-naver-light border-2 border-naver text-slatex-900 shadow-md">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-naver text-white flex items-center justify-center font-black shrink-0 mt-0.5">✓</div>
+            <div>
+              <h3 class="font-extrabold text-base text-naver-dark">무료 광고 계정 진단 신청이 정상 접수되었습니다!</h3>
+              <p id="contact-success-detail" class="text-sm text-slatex-700 mt-1"></p>
+            </div>
+          </div>
+          <button type="button" onclick="document.getElementById('contact-success-banner').classList.add('hidden')" class="text-xs font-bold text-slatex-500 hover:text-slatex-900 px-2 py-1">닫기</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- 좌측: 무료 진단 신청 폼 -->
+        <form id="diagnosis-form" onsubmit="handleDiagnosisSubmit(event)" class="lg:col-span-6 rounded-3xl bg-white border border-slate-200 p-7 sm:p-8 shadow-sm space-y-5">
+          <h3 class="text-xl font-extrabold text-slatex-900">무료 계정·키워드 정밀 진단 신청서</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="form-company" class="block text-xs font-extrabold text-slatex-700 mb-1.5">업체명 / 브랜드명 *</label>
+              <input id="form-company" type="text" required placeholder="예: (주)애드게이트" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-naver" />
+            </div>
+            <div>
+              <label for="form-phone" class="block text-xs font-extrabold text-slatex-700 mb-1.5">담당자 연락처 *</label>
+              <input id="form-phone" type="tel" required placeholder="010-0000-0000" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-naver" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="form-media" class="block text-xs font-extrabold text-slatex-700 mb-1.5">주력 희망 매체</label>
+              <select id="form-media" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold text-slatex-900 focus:outline-none focus:border-naver">
+                <option value="네이버 파워링크">01. 네이버 파워링크 · 파워컨텐츠</option>
+                <option value="네이버 쇼핑검색광고">02. 네이버 쇼핑검색광고</option>
+                <option value="네이버 브랜드검색">03. 네이버 브랜드검색 · 구글 확장</option>
+                <option value="스마트플레이스 광고">04. 스마트플레이스 · 인스타 리타겟팅</option>
+                <option value="네이버 통합 믹스">네이버 4대 검색광고 통합 믹스</option>
+              </select>
+            </div>
+            <div>
+              <label for="form-budget" class="block text-xs font-extrabold text-slatex-700 mb-1.5">월 예상 광고 예산</label>
+              <input id="form-budget" type="text" value="500만 원" placeholder="예: 500만 원" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold text-slatex-900 focus:outline-none focus:border-naver" />
+            </div>
+          </div>
+
+          <div>
+            <label for="form-concern" class="block text-xs font-extrabold text-slatex-700 mb-1.5">현재 광고 고민사항 및 사이트 URL</label>
+            <textarea id="form-concern" rows="4" placeholder="운영 중인 홈페이지/스마트스토어 주소와 개선하고 싶은 광고 고민을 자유롭게 적어주세요." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-naver"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-4 rounded-xl bg-naver hover:bg-naver-dark text-white font-extrabold text-base shadow-lg shadow-naver/25 transition">
+            무료 진단 리포트 신청하기
+          </button>
+          <p class="text-xs text-slatex-500 text-center">직통 이메일 문의: <strong class="font-en text-slatex-700">ANG0629@NAVER.COM</strong> · 접수 후 2시간 이내 연락</p>
+        </form>
+
+        <!-- 우측: 본사 위치 안내 & 구글맵 iframe -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="rounded-3xl bg-white border border-slate-200 p-7 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slatex-800">HEADQUARTERS · 오시는 길</span>
+              <span class="font-en text-xs font-bold text-naver">ADSMAP × ADGATE</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slatex-900">애드게이트 (ADGATE) 본사 안내</h3>
+            <div class="mt-4 space-y-2 text-sm text-slatex-600">
+              <p><strong class="text-slatex-900">주소:</strong> 서울특별시 강남구 테헤란로 152 강남파이낸스센터</p>
+              <p><strong class="text-slatex-900">지하철:</strong> 2호선 역삼역 2번 출구 도보 2분 / 강남역 1번 출구 도보 7분</p>
+              <p><strong class="text-slatex-900">대표전화:</strong> 02-6956-8200 · <strong class="text-slatex-900">이메일:</strong> <span class="font-en font-bold text-naver-dark">ANG0629@NAVER.COM</span></p>
+              <p><strong class="text-slatex-900">상담시간:</strong> 평일 09:30 ~ 18:30 (방문 미팅 사전 예약 가능)</p>
+            </div>
+
+            <div class="mt-5 rounded-2xl overflow-hidden border border-slate-200">
+              <iframe width="100%" height="360" src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%ED%85%8C%ED%97%A4%EB%9E%80%EB%A1%9C%20152&output=embed" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" title="애드게이트 본사 위치 구글맵"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       성공사례 상세 인사이트 오버레이 모달
+  ========================================================== -->
+  <div id="case-modal" onclick="if(event.target === this) closeCaseModal()" class="hidden fixed inset-0 z-50 bg-slatex-900/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-7 sm:p-8 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <span id="modal-case-tag" class="text-xs font-extrabold px-3 py-1 rounded-full bg-naver-light text-naver-dark">CASE REPORT</span>
+        <button type="button" onclick="closeCaseModal()" aria-label="모달 닫기" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slatex-700 font-bold flex items-center justify-center">✕</button>
+      </div>
+      <h3 id="modal-case-title" class="text-2xl font-black text-slatex-900">사례 제목</h3>
+      <div id="modal-case-metrics" class="mt-4 p-4 rounded-2xl bg-mintbg border border-slate-200 text-sm font-bold text-naver-dark"></div>
+      <div class="mt-5 space-y-3 text-sm text-slatex-700 leading-relaxed">
+        <div>
+          <h4 class="font-extrabold text-slatex-900 mb-1">1. 기존 계정의 핵심 문제점</h4>
+          <p id="modal-case-problem" class="text-slatex-600"></p>
+        </div>
+        <div>
+          <h4 class="font-extrabold text-slatex-900 mb-1">2. 애드게이트(ADGATE) 집행 솔루션</h4>
+          <p id="modal-case-solution" class="text-slatex-600"></p>
+        </div>
+      </div>
+      <div class="mt-7 flex justify-end gap-2.5">
+        <button type="button" onclick="closeCaseModal()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold text-slatex-700 hover:bg-slate-50">닫기</button>
+        <button type="button" onclick="closeCaseModal(); switchView('contact');" class="px-5 py-2.5 rounded-xl bg-naver hover:bg-naver-dark text-white text-sm font-extrabold">우리 업체도 무료 진단받기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 우측 하단 피드백 토스트 -->
+  <div id="toast-box" class="hidden fixed bottom-6 right-6 z-50 max-w-sm bg-slatex-900 text-white px-5 py-4 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3">
+    <span class="w-6 h-6 rounded-full bg-naver text-white text-xs font-black flex items-center justify-center shrink-0">✓</span>
+    <span id="toast-message" class="text-sm font-semibold"></span>
+  </div>
+
+  <!-- 푸터 -->
+  <footer class="bg-slatex-900 text-slate-400 py-14 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between gap-8 pb-10 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-naver text-white font-en font-black text-base flex items-center justify-center">A</div>
+            <span class="font-en font-extrabold text-lg text-white">ADSMAP · 애드게이트 (ADGATE)</span>
+          </div>
+          <p class="text-sm text-slate-400 mt-3 max-w-md">
+            2005년 설립 온라인 광고 전문기업 애드게이트 · 네이버 통합 마케팅(파워링크·파워컨텐츠·플레이스·쇼핑) 및 구글·인스타그램 확장 파트너
+          </p>
+          <p class="text-xs text-slate-500 mt-2">
+            서울특별시 강남구 테헤란로 152 강남파이낸스센터 · 대표전화 02-6956-8200 · 문의: ANG0629@NAVER.COM
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 items-start">
+          <button type="button" onclick="switchView('home')" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition">홈</button>
+          <button type="button" onclick="switchView('media')" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition">회사·매체소개</button>
+          <button type="button" onclick="switchView('cases')" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition">주요활동·사례</button>
+          <button type="button" onclick="switchView('simulator')" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 transition">효율 시뮬레이터</button>
+          <button type="button" onclick="switchView('contact')" class="px-3.5 py-2 rounded-lg bg-naver hover:bg-naver-dark text-xs font-extrabold text-white transition">문의하기·오시는 길</button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+        <span>© 2026 ADSMAP · ADGATE Inc. All rights reserved.</span>
+        <span>NAVER Integrated Performance & Multi-Channel Advertising</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. 5개 뷰 즉시 전환
+    window.switchView = function(viewId) {
+      document.querySelectorAll('.view-section').forEach(function(section) {
+        section.classList.remove('active');
+      });
+
+      var targetSection = document.getElementById('view-' + viewId);
+      if (targetSection) {
+        targetSection.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-link').forEach(function(btn) {
+        var isTarget = btn.getAttribute('data-nav') === viewId;
+        if (isTarget) {
+          btn.classList.add('bg-naver', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slatex-600', 'hover:text-slatex-900', 'hover:bg-slate-100');
+        } else {
+          btn.classList.remove('bg-naver', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slatex-600', 'hover:text-slatex-900', 'hover:bg-slate-100');
+        }
+      });
+
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        mobileMenu.classList.add('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.toggleMobileMenu = function() {
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu) {
+        mobileMenu.classList.toggle('hidden');
+      }
+    };
+
+    // 홈 카드에서 특정 매체 탭으로 바로 이동
+    window.goToMediaTab = function(category) {
+      switchView('media');
+      filterMedia(category);
+    };
+
+    // 2. 매체소개 탭별 이미지 및 카드 동적 전환
+    var mediaBannerData = {
+      all: {
+        img: 'watermarked_img_2170894878630595854.png',
+        fallback: 'https://placehold.co/800x480/ECFDF3/02A148?text=ADSMAP+Media+Preview',
+        badge: 'ALL-IN-ONE MEDIA MIX · 통합 매체 전략',
+        title: '네이버 검색 선점부터 구글·인스타그램 전환까지 빈틈없는 퍼널 설계',
+        desc: '구매 의도가 가장 높은 네이버 파워링크·쇼핑검색·플레이스로 핵심 고객을 유입시키고, 이탈 유저는 구글·유튜브와 인스타그램 릴스 리타겟팅으로 재공략하여 매출을 극대화합니다.'
+      },
+      naver: {
+        img: 'watermarked_img_11575060340923312698.png',
+        fallback: 'https://placehold.co/800x480/ECFDF3/02A148?text=NAVER+Search+Ads',
+        badge: 'MAIN SPECIALTY · 네이버 통합 마케팅',
+        title: '파워링크 · 파워컨텐츠 · 쇼핑 · 플레이스 4대 핵심 지면 독점',
+        desc: '2005년 설립 애드게이트의 키워드 데이터 노하우로 단가만 높은 대표 키워드 대신 실제 결제와 상담 전환이 일어나는 300개 이상의 세부 황금 키워드를 정밀 입찰합니다.'
+      },
+      google: {
+        img: 'watermarked_img_11337952178400274975.png',
+        fallback: 'https://placehold.co/800x480/EFF6FF/1D4ED8?text=Google+%26+YouTube+Ads',
+        badge: 'SEARCH & VIDEO EXPANSION · 구글·유튜브',
+        title: '구글 검색광고와 유튜브 영상 캠페인으로 신규 잠재고객 확장',
+        desc: '구글 검색, 유튜브 인스트림·쇼츠, 실적 최대화(PMax) 머신러닝 캠페인을 결합해 국내외 폭넓은 잠재 고객에게 브랜드 가치를 각인시킵니다.'
+      },
+      insta: {
+        img: 'watermarked_img_13307620388170323205.png',
+        fallback: 'https://placehold.co/800x480/FDF2F8/BE185D?text=Instagram+%26+Meta+Reels',
+        badge: 'RETARGETING CONVERSION · 인스타그램·메타',
+        title: '인스타그램 릴스 & 카탈로그 리타겟팅으로 이탈 고객 구매 확정',
+        desc: '네이버 검색으로 유입된 뒤 고민하던 고객에게 고효율 릴스·피드 소재를 재노출하여 재방문과 최종 결제 전환을 완성합니다.'
+      }
+    };
+
+    window.filterMedia = function(cat) {
+      document.querySelectorAll('.media-tab-btn').forEach(function(btn) {
+        var active = btn.getAttribute('data-media-tab') === cat;
+        if (active) {
+          btn.classList.add('bg-naver', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-slate-100', 'text-slatex-700');
+        } else {
+          btn.classList.remove('bg-naver', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-slate-100', 'text-slatex-700');
+        }
+      });
+
+      var banner = mediaBannerData[cat] || mediaBannerData.all;
+      var imgEl = document.getElementById('media-banner-img');
+      if (imgEl) {
+        imgEl.src = banner.img;
+        imgEl.onerror = function() { this.src = banner.fallback; };
+      }
+      document.getElementById('media-banner-badge').textContent = banner.badge;
+      document.getElementById('media-banner-title').textContent = banner.title;
+      document.getElementById('media-banner-desc').textContent = banner.desc;
+
+      document.querySelectorAll('.media-item').forEach(function(item) {
+        if (cat === 'all' || item.getAttribute('data-cat') === cat) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    };
+
+    window.applyMediaToSimulator = function(productKey) {
+      var selectEl = document.getElementById('sim-product');
+      if (selectEl) {
+        selectEl.value = productKey;
+      }
+      switchView('simulator');
+      calculateSimulator();
+      showToast('선택하신 광고 매체가 시뮬레이터에 반영되었습니다.');
+    };
+
+    // 3. 주요활동·사례 업종 필터링 및 상세 모달
+    var caseStudiesData = [
+      {
+        tag: '커머스/리빙 · 쇼핑검색 + 파워링크',
+        title: "프리미엄 주방·리빙 브랜드 'K사' 상세 리포트",
+        metrics: 'ROAS 215% → 668% 달성 · 평균 CPC 42% 절감 · 월 순매출 3.1배 상승',
+        problem: "광범위 일반 키워드('냄비', '주방용품')에 일 예산의 70% 이상이 소진되고, 구매 의도가 낮은 정보 탐색 유저 클릭이 누적되어 광고비 대비 수익률이 정체된 상태였습니다.",
+        solution: "검색어 리포트 정밀 분석을 통해 1,420개의 비효율 제외 키워드를 등록하고, 실제 구매 전환이 발생하는 용도·소재별 세부 키워드 380개와 쇼핑 카탈로그 상품명을 최적화해 입찰 효율을 극대화했습니다."
+      },
+      {
+        tag: '병의원/전문직 · 파워링크 + 스마트플레이스',
+        title: "강남·서초 임플란트 치과 'S원' 상세 리포트",
+        metrics: '월 유효 상담 42건 → 138건 · 상담당 단가(CPA) 49% 절감',
+        problem: "경쟁이 치열한 대표 의료 키워드 단가 상승으로 오전 시간대에 일 예산이 조기 소진되어, 실제 진료 예약 문의가 집중되는 오후·저녁 시간대 노출이 누락되고 있었습니다.",
+        solution: "시간대·요일별 전환율 데이터에 기반한 가중치 입찰을 적용하고, 진료 과목별 세부 증상 키워드와 스마트플레이스 예약·전화 확장소재를 연동하여 유효 상담 전환을 3배 이상 끌어올렸습니다."
+      },
+      {
+        tag: '로컬/F&B · 스마트플레이스 + 브랜드검색',
+        title: "수도권 베이커리·다이닝 'M점' 상세 리포트",
+        metrics: '월 네이버 예약 310팀 → 940팀 · 플레이스 저장수 5.5배 증가',
+        problem: "오프라인 방문 유입이 핵심임에도 단순 전국 단위 키워드 노출로 인해 실제 방문 가능성이 낮은 지역 외 클릭 비용이 다수 발생하고 있었습니다.",
+        solution: "핵심 상권 반경 타겟팅과 주말 나들이·데이트 목적형 지역 키워드를 집중 공략하고, 브랜드검색 배너에 시즌 한정 메뉴 및 예약 혜택을 배치해 방문 전환을 극대화했습니다."
+      },
+      {
+        tag: 'B2B/교육 · 파워링크 + 파워컨텐츠',
+        title: "기업용 ERP·HR SaaS 솔루션 'D사' 상세 리포트",
+        metrics: '월 유효 데모 신청 29건 → 116건 · 도입 계약 전환율 31% 달성',
+        problem: "개인 학습자나 무료 자료 탐색 유저의 유입 비중이 높아, 영업팀이 후속 미팅을 진행해도 실제 기업 도입 계약으로 이어지는 비율이 낮았습니다.",
+        solution: "기업 규모·직무별 실무 도입 키워드(예: '중소기업 근태관리 ERP', '급여정산 자동화 프로그램') 중심으로 광고그룹을 재편하고, 파워컨텐츠 도입 사례 아티클과 데모 신청 랜딩 동선을 연결해 고품질 리드를 확보했습니다."
+      }
+    ];
+
+    window.filterCaseCards = function(category) {
+      document.querySelectorAll('.case-tab-btn').forEach(function(btn) {
+        var active = btn.getAttribute('data-case-tab') === category;
+        if (active) {
+          btn.classList.add('bg-naver', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slatex-700');
+        } else {
+          btn.classList.remove('bg-naver', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-white', 'border', 'border-slate-200', 'text-slatex-700');
+        }
+      });
+
+      document.querySelectorAll('.case-card').forEach(function(card) {
+        if (category === 'all' || card.getAttribute('data-case-cat') === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    };
+
+    window.openCaseDetail = function(index) {
+      var item = caseStudiesData[index];
+      if (!item) return;
+
+      document.getElementById('modal-case-tag').textContent = item.tag;
+      document.getElementById('modal-case-title').textContent = item.title;
+      document.getElementById('modal-case-metrics').textContent = item.metrics;
+      document.getElementById('modal-case-problem').textContent = item.problem;
+      document.getElementById('modal-case-solution').textContent = item.solution;
+
+      var modal = document.getElementById('case-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeCaseModal = function() {
+      var modal = document.getElementById('case-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    // 4. 효율 시뮬레이터 실시간 계산 및 시각화
+    window.calculateSimulator = function() {
+      var budgetMan = Number(document.getElementById('sim-budget').value) || 500;
+      var product = document.getElementById('sim-product').value;
+      var industry = document.getElementById('sim-industry').value;
+
+      document.getElementById('sim-budget-display').textContent = budgetMan.toLocaleString() + '만 원';
+
+      var productStats = {
+        powerlink: { cpc: 780, cvr: 0.048, roasMult: 1.0 },
+        shopping: { cpc: 620, cvr: 0.056, roasMult: 1.18 },
+        brand: { cpc: 540, cvr: 0.068, roasMult: 1.24 },
+        place: { cpc: 590, cvr: 0.062, roasMult: 1.12 }
+      };
+
+      var industryBaseRoas = {
+        commerce: 5.4,
+        medical: 4.9,
+        local: 5.1,
+        b2b: 4.6
+      };
+
+      var pStat = productStats[product] || productStats.powerlink;
+      var baseRoas = industryBaseRoas[industry] || 5.0;
+
+      var budgetWon = budgetMan * 10000;
+      var estClicks = Math.round(budgetWon / pStat.cpc);
+      var estConv = Math.max(1, Math.round(estClicks * pStat.cvr));
+      var afterRoasRatio = baseRoas * pStat.roasMult;
+      var afterRoasPct = Math.round(afterRoasRatio * 100);
+      var afterRevMan = Math.round(budgetMan * afterRoasRatio);
+      var beforeRevMan = Math.round(budgetMan * 3.2);
+
+      document.getElementById('sim-clicks').textContent = estClicks.toLocaleString() + '회';
+      document.getElementById('sim-cpc-note').textContent = '예상 CPC ' + pStat.cpc.toLocaleString() + '원';
+      document.getElementById('sim-conv').textContent = estConv.toLocaleString() + '건';
+      document.getElementById('sim-revenue').textContent = afterRevMan.toLocaleString() + '만';
+      document.getElementById('sim-roas-badge').textContent = '예상 ROAS ' + afterRoasPct + '%';
+
+      document.getElementById('bar-before-val').textContent = beforeRevMan.toLocaleString() + '만 원';
+      document.getElementById('bar-after-val').textContent = afterRevMan.toLocaleString() + '만 원';
+      document.getElementById('bar-after-roas').textContent = 'ROAS ' + afterRoasPct + '%';
+
+      var beforeRatioPct = Math.min(90, Math.max(30, Math.round((beforeRevMan / afterRevMan) * 95)));
+      document.getElementById('bar-before').style.width = beforeRatioPct + '%';
+      document.getElementById('bar-after').style.width = '96%';
+    };
+
+    // 시뮬레이터 -> 문의하기 폼 자동 입력 이동
+    window.transferSimulatorToContact = function() {
+      var budgetText = document.getElementById('sim-budget-display').textContent;
+      var productVal = document.getElementById('sim-product').value;
+      var productLabelMap = {
+        powerlink: '네이버 파워링크',
+        shopping: '네이버 쇼핑검색광고',
+        brand: '네이버 브랜드검색',
+        place: '스마트플레이스 광고'
+      };
+
+      var formMedia = document.getElementById('form-media');
+      var formBudget = document.getElementById('form-budget');
+      var formConcern = document.getElementById('form-concern');
+
+      if (formMedia && productLabelMap[productVal]) {
+        formMedia.value = productLabelMap[productVal];
+      }
+      if (formBudget) {
+        formBudget.value = budgetText;
+      }
+      if (formConcern) {
+        formConcern.value = '[시뮬레이터 연동] 희망 매체: ' + (productLabelMap[productVal] || '네이버 검색광고') + ' / 월 예상 예산: ' + budgetText + ' 기준으로 무료 키워드 및 계정 정밀 진단을 요청합니다.';
+      }
+
+      switchView('contact');
+      showToast('시뮬레이터 설정값이 진단 신청서에 자동 입력되었습니다.');
+    };
+
+    // 5. 무료 진단 폼 제출 피드백
+    window.handleDiagnosisSubmit = function(event) {
+      event.preventDefault();
+      var company = document.getElementById('form-company').value.trim();
+      var phone = document.getElementById('form-phone').value.trim();
+      var media = document.getElementById('form-media').value;
+      var budget = document.getElementById('form-budget').value;
+
+      var banner = document.getElementById('contact-success-banner');
+      var detail = document.getElementById('contact-success-detail');
+      detail.textContent = company + ' 담당자님(' + phone + '), 선택하신 [' + media + ' · 월 ' + budget + '] 기준으로 전담 퍼포먼스 AE가 배정되었습니다. 영업일 기준 2시간 이내에 분석 리포트(ANG0629@NAVER.COM)를 안내드리겠습니다.';
+      banner.classList.remove('hidden');
+
+      showToast(company + '님의 무료 진단 신청이 완료되었습니다.');
+      event.target.reset();
+      document.getElementById('form-budget').value = '500만 원';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // 토스트 알림 유틸리티
+    var toastTimer = null;
+    window.showToast = function(msg) {
+      var box = document.getElementById('toast-box');
+      var text = document.getElementById('toast-message');
+      if (!box || !text) return;
+
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        box.classList.add('hidden');
+      }, 3600);
+    };
+
+    // 초기 시뮬레이터 수치 렌더링
+    calculateSimulator();
+  </script>
+</body>
+</html>
